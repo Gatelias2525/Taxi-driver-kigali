@@ -464,15 +464,14 @@ onAuthStateChanged(auth, (user) => {
 } else if (ride.status === "completed") {
   rideMessage.textContent =
     "Your trip is completed! Thank you for using Kigali Taxi Assistant.";
-                   }
+}
+},
 
-        (error) => {
-          console.error("Passenger ride error:", error);
-          rideMessage.textContent =
-            "Could not load ride details: " + error.message;
-        }
-      );
-    }
+(error) => {
+  console.error("Passenger ride error:", error);
+  rideMessage.textContent =
+    "Could not load ride details: " + error.message;
+}
 
     status.textContent =
       "Signed in: " + (user.displayName || user.phoneNumber || user.email);
