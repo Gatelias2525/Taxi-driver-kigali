@@ -766,7 +766,10 @@ onAuthStateChanged(auth, (user) => {
           snapshot.forEach((child) => {
             const ride = child.val();
 
-            if (ride.status !== "pending") return;
+            if (
+  ride.status !== "pending" &&
+  !(ride.status === "accepted" && ride.driverUid === user.uid)
+) return;
 
             found = true;
 
