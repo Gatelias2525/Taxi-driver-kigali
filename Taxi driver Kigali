@@ -649,6 +649,113 @@ window.requestTaxi = async function() {
   }
 };
 
+let stopDriverCheck = null;
+let stopRideRequests = null;
+
+// SHOW REQUESTS TO REGISTERED DRIVERS
+
+onAuthStateChanged(auth, (user) => {
+  if (stopDriverCheck) stopDriverCheck();
+  if (stopRideRequests) stopRideRequests();
+
+  stopDriverCheck = null;
+  stopRideRequests = null;
+
+  const list = document.getElementById("rideRequestsList");
+
+  if (!user) {
+    list.textContent = "Please sign in first.";
+    return;
+  }
+
+  stopDriverCheck = onValue(
+    ref(database, "drivers/" + user.uid),
+    (driverSnapshot) => {
+
+      if (stopRideRequests) {
+        stopRideRequests();
+        stopRideRequests = null;
+      }
+
+      if (!driverSnapshot.exists()) {
+        list.textContent = "Register as a driver first.";
+        return;
+      }
+
+      stopRideRequests = onValue(
+        ref(database, "rideRequests"),
+        (snapshot) => {
+          list.replaceChildren();
+
+          if (!snapshot.exists()) {
+            list.textContent = "No taxi requests yet.";
+            return;
+          }
+
+          let found = false;
+
+          snapshot.forEach((child) => {
+            const ride = child.val();
+
+            if (ride.status !== "pending") return;
+
+            found = true;
+
+            const card = document.createElement("div");
+            card.className = "result";
+
+            const details = document.createElement("p");
+            details.textContent =
+              "From: " + ride.pickup +
+              " | To: " + ride.destination +
+              " | Phone: " + ride.phone +
+              " | Distance: " + ride.distanceKm + " km" +
+              " | Fare: " + ride.estimatedFare + " RWF";
+
+            const button = document.createElement("button");
+            button.className = "submit";
+            button.textContent = "Accept Trip";
+            button.onclick = () => acceptRide(child.key);
+
+            card.append(details, button);
+            list.appendChild(card);
+          });
+
+          if (!found) {
+            list.textContent = "No pending taxi requests.";
+          }
+        },
+        (error) => {
+          list.textContent = "Error: " + error.message;
+        }
+      );
+    }
+  );
+});
+
+
+// ACCEPT A TAXI REQUEST
+
+window.acceptRide = async function(requestId) {
+  if (!auth.currentUser) return;
+
+  try {
+    await update(
+      ref(database, "rideRequests/" + requestId),
+      {
+        status: "accepted",
+        driverUid: auth.currentUser.uid,
+        acceptedAt: serverTimestamp()
+      }
+    );
+
+    alert("Trip accepted successfully!");
+  } catch (error) {
+    console.error(error);
+    alert("Could not accept trip: " + error.message);
+  }
+};
+
 // FARE CALCULATOR
 
 window.calculateFare = function() {
