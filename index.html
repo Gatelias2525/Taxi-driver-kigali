@@ -402,7 +402,8 @@ window.showPage = function(id) {
 
 };
 
-// AUTH STATUS
+
+ // AUTH STATUS
 
 onAuthStateChanged(auth, (user) => {
   currentUser = user;
@@ -429,42 +430,42 @@ onAuthStateChanged(auth, (user) => {
           if (!ride || ride.passengerUid !== user.uid) return;
 
           if (ride.status === "accepted") {
-  rideMessage.replaceChildren();
+            rideMessage.replaceChildren();
 
-  const info = document.createElement("p");
+            const info = document.createElement("p");
+            info.textContent =
+              "Your taxi has been accepted!\n" +
+              "Driver name: " + (ride.driverName || "Not available") + "\n" +
+              "Driver phone: " + (ride.driverPhone || "Not available") + "\n" +
+              "Your driver is on the way.";
 
-  info.textContent =
-    "Your taxi has been accepted!\n" +
-    "Driver name: " + (ride.driverName || "Not available") + "\n" +
-    "Driver phone: " + (ride.driverPhone || "Not available") + "\n" +
-    "Your driver is on the way.";
+            rideMessage.appendChild(info);
 
-  rideMessage.appendChild(info);
+            if (ride.driverPhone) {
+              const callButton = document.createElement("a");
+              callButton.href = "tel:" + ride.driverPhone;
+              callButton.textContent = "📞 Call Driver";
+              callButton.style.display = "block";
+              callButton.style.background = "#16834a";
+              callButton.style.color = "white";
+              callButton.style.padding = "14px";
+              callButton.style.textAlign = "center";
+              callButton.style.borderRadius = "10px";
+              callButton.style.textDecoration = "none";
+              callButton.style.marginTop = "10px";
 
-  if (ride.driverPhone) {
-    const callButton = document.createElement("a");
+              rideMessage.appendChild(callButton);
+            }
 
-    callButton.href = "tel:" + ride.driverPhone;
-    callButton.textContent = "📞 Call Driver";
-    callButton.style.display = "block";
-    callButton.style.background = "#16834a";
-    callButton.style.color = "white";
-    callButton.style.padding = "14px";
-    callButton.style.textAlign = "center";
-    callButton.style.borderRadius = "10px";
-    callButton.style.textDecoration = "none";
-    callButton.style.marginTop = "10px";
-
-    rideMessage.appendChild(callButton);
-  }
-
-} else if (ride.status === "pending") {
-  rideMessage.textContent = "Waiting for driver...";
-      }
+          } else if (ride.status === "pending") {
+            rideMessage.textContent = "Waiting for driver...";
+          }
+        },
 
         (error) => {
           console.error("Passenger ride error:", error);
-          rideMessage.textContent = "Could not load ride details: " + error.message;
+          rideMessage.textContent =
+            "Could not load ride details: " + error.message;
         }
       );
     }
