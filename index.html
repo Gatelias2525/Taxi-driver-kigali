@@ -253,3 +253,27 @@ function calculateFare() {
 
 </body>
 </html>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getDatabase } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD-leH3FGAIffjZbmcnQet76NezVz3-Mdo",
+    authDomain: "kigali-taxi-assistant.firebaseapp.com",
+    databaseURL: "https://kigali-taxi-assistant-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "kigali-taxi-assistant",
+    storageBucket: "kigali-taxi-assistant.firebasestorage.app",
+    messagingSenderId: "105945426462",
+    appId: "1:9ba7a749770a989f4f9c0f"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const database = getDatabase(app);
+
+  window.kigaliTaxiFirebase = {
+    app,
+    database
+  };
+
+  console.log("Kigali Taxi Assistant connected to Firebase");
+</script>
