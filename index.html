@@ -644,7 +644,14 @@ window.requestTaxi = async function() {
       estimatedFare: Math.round(fare),
       status: "pending",
       createdAt: serverTimestamp()
-    });
+    });onValue(requestRef, (snapshot) => {
+  const ride = snapshot.val();
+
+  if (ride && ride.status === "accepted") {
+    rideMessage.textContent =
+      "Your taxi has been accepted! Your driver is on the way.";
+  }
+});
 
     message.textContent = "Taxi request sent successfully!";
   } catch (error) {
