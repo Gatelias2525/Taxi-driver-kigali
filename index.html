@@ -457,10 +457,13 @@ onAuthStateChanged(auth, (user) => {
               rideMessage.appendChild(callButton);
             }
 
-          } else if (ride.status === "pending") {
-            rideMessage.textContent = "Waiting for driver...";
-          }
-        },
+          } } else if (ride.status === "pending") {
+  rideMessage.textContent = "Waiting for driver...";
+
+} else if (ride.status === "completed") {
+  rideMessage.textContent =
+    "Your trip is completed! Thank you for using Kigali Taxi Assistant.";
+                   }
 
         (error) => {
           console.error("Passenger ride error:", error);
