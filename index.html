@@ -678,7 +678,7 @@ window.requestTaxi = async function() {
   const ride = snapshot.val();
 
   if (ride && ride.status === "accepted") {
-    rideMessage.textContent =
+    message.textContent =
       "Your taxi has been accepted! Your driver is on the way.";
   }
 });
