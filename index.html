@@ -1,69 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Taxi Driver Kigali</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 30px 20px;
-      background: #f5f5f5;
-      text-align: center;
-    }
-
-    .app {
-      max-width: 500px;
-      margin: auto;
-      background: white;
-      padding: 30px 20px;
-      border-radius: 15px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.15);
-    }
-
-    h1 {
-      margin-bottom: 10px;
-    }
-
-    p {
-      color: #555;
-    }
-
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 15px;
-      border: none;
-      border-radius: 10px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .driver {
-      background: #6f3fa3;
-      color: white;
-    }
-
-    .passenger {
-      background: #f2b632;
-      color: black;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kigali Taxi Assistant</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px 12px;
+  background: #f1f4f8;
+  color: #222;
+}
+.app {
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  padding: 24px 18px;
+  border-radius: 18px;
+  box-shadow: 0 3px 15px #0002;
+}
+h1 { color: #55318a; }
+p { color: #555; }
+select, input {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 9px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.driver { background: #68419b; color: white; }
+.passenger { background: #f2b632; color: black; }
+.submit { background: #16834a; color: white; }
+.back { background: #e8e8e8; }
+.page { display: none; }
+.active { display: block; }
+.result {
+  background: #eef7f0;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+small { color: #666; }
+</style>
 </head>
-
 <body>
-  <div class="app">
-    <h1>🚕 Taxi Driver Kigali</h1>
-    <p>Welcome to Taxi Driver Kigali</p>
 
-    <button class="driver" onclick="alert('Driver section coming soon')">
-      I am a Driver
+<div class="app">
+  <h1>🏍️ Kigali Taxi Assistant</h1>
+  <p id="welcome">Welcome! Your Kigali transport assistant.</p>
+
+  <label id="languageLabel">Choose language</label>
+  <select id="language" onchange="changeLanguage()">
+    <option value="en">English</option>
+    <option value="rw">Kinyarwanda</option>
+    <option value="fr">Français</option>
+  </select>
+
+  <div id="home" class="page active">
+    <h3 id="choose">Who are you?</h3>
+    <button class="driver" onclick="showPage('driver')"
+      id="driverButton">I am a Driver</button>
+    <button class="passenger" onclick="showPage('passenger')"
+      id="passengerButton">I need a Taxi</button>
+  </div>
+
+  <div id="driver" class="page">
+    <h2 id="driverTitle">🏍️ Driver Registration</h2>
+    <p id="driverInfo">Enter your details to register as a driver.</p>
+
+    <input id="driverName" placeholder="Full name">
+    <input id="driverPhone" type="tel" placeholder="Phone number">
+    <input id="plate" placeholder="Motorcycle plate number">
+
+    <button class="submit" onclick="registerDriver()" id="register">
+      Register as Driver
+    </button>
+    <button class="back" onclick="showPage('home')" id="back1">
+      Back
+    </button>
+    <div id="driverResult"></div>
+  </div>
+
+  <div id="passenger" class="page">
+    <h2 id="passengerTitle">🚕 Request a Taxi</h2>
+
+    <input id="pickup" placeholder="Pickup location">
+    <input id="destination" placeholder="Destination">
+    <input id="passengerPhone" type="tel" placeholder="Phone number">
+
+    <label id="distanceLabel">Estimated distance (km)</label>
+    <input id="distance" type="number" min="1" max="100"
+      placeholder="Distance in km">
+
+    <button class="submit" onclick="calculateFare()" id="estimate">
+      Estimate Fare
     </button>
 
-    <button class="passenger" onclick="alert('Passenger section coming soon')">
-      I need a Taxi
+    <div id="fareResult"></div>
+
+    <button class="back" onclick="showPage('home')" id="back2">
+      Back
     </button>
   </div>
+
+  <p><small>© 2026 Kigali Taxi Assistant</small></p>
+</div>
+
+<script>
+const translations = {
+en: {
+welcome:"Welcome! Your Kigali transport assistant.",
+choose:"Who are you?",
+driver:"I am a Driver",
+passenger:"I need a Taxi",
+driverTitle:"🏍️ Driver Registration",
+driverInfo:"Enter your details to register as a driver.",
+name:"Full name", phone:"Phone number",
+plate:"Motorcycle plate number",
+register:"Register as Driver",
+passengerTitle:"🚕 Request a Taxi",
+pickup:"Pickup location",
+destination:"Destination",
+distance:"Estimated distance (km)",
+estimate:"Estimate Fare", back:"Back",
+required:"Please fill in all required fields.",
+registered:"Your details have been recorded on this device. Online registration is not yet available.",
+fare:"Estimated fare",
+notice:"This is an approximate estimate, not a confirmed taxi price."
+},
+rw: {
+welcome:"Murakaza neza! Umufasha wawe mu ngendo i Kigali.",
+choose:"Uri muntu ki?",
+driver:"Ndi umumotari",
+passenger:"Nkeneye moto",
+driverTitle:"🏍️ Kwiyandikisha k'Umumotari",
+driverInfo:"Andika amakuru yawe kugira ngo wiyandikishe.",
+name:"Amazina yawe", phone:"Nimero ya telefone",
+plate:"Nimero ya plaque ya moto",
+register:"Iyandikishe",
+passengerTitle:"🚕 Gusaba Moto",
+pickup:"Aho uva",
+destination:"Aho ujya",
+distance:"Intera y'urugendo (km)",
+estimate:"Gerageza ikiguzi",
+back:"Subira inyuma",
+required:"Uzuza ahantu hose hasabwa.",
+registered:"Amakuru yawe yabitswe muri telefoni. Kwiyandikisha kuri internet ntibirakorwa.",
+fare:"Ikiguzi giteganyijwe",
+notice:"Iki ni ikiguzi cy'igereranya, si igiciro cyemejwe n'umumotari."
+},
+fr: {
+welcome:"Bienvenue dans votre assistant de transport à Kigali.",
+choose:"Qui êtes-vous ?",
+driver:"Je suis chauffeur",
+passenger:"Je cherche un taxi",
+driverTitle:"🏍️ Inscription du chauffeur",
+driverInfo:"Entrez vos informations pour vous inscrire.",
+name:"Nom complet", phone:"Numéro de téléphone",
+plate:"Plaque de la moto",
+register:"S'inscrire",
+passengerTitle:"🚕 Demander un taxi",
+pickup:"Lieu de départ",
+destination:"Destination",
+distance:"Distance estimée (km)",
+estimate:"Estimer le tarif", back:"Retour",
+required:"Veuillez remplir tous les champs obligatoires.",
+registered:"Vos informations sont enregistrées sur cet appareil. L'inscription en ligne n'est pas encore disponible.",
+fare:"Tarif estimé",
+notice:"Ceci est une estimation, pas un tarif confirmé."
+}
+};
+
+function changeLanguage() {
+  const t = translations[document.getElementById("language").value];
+  const set = (id, value) =>
+    document.getElementById(id).textContent = value;
+
+  set("welcome",t.welcome);
+  set("choose",t.choose);
+  set("driverButton",t.driver);
+  set("passengerButton",t.passenger);
+  set("driverTitle",t.driverTitle);
+  set("driverInfo",t.driverInfo);
+  set("register",t.register);
+  set("passengerTitle",t.passengerTitle);
+  set("distanceLabel",t.distance);
+  set("estimate",t.estimate);
+  set("back1",t.back);
+  set("back2",t.back);
+
+  document.getElementById("driverName").placeholder=t.name;
+  document.getElementById("driverPhone").placeholder=t.phone;
+  document.getElementById("plate").placeholder=t.plate;
+  document.getElementById("pickup").placeholder=t.pickup;
+  document.getElementById("destination").placeholder=t.destination;
+  document.getElementById("passengerPhone").placeholder=t.phone;
+  document.getElementById("distance").placeholder=t.distance;
+}
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p =>
+    p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function registerDriver() {
+  const t=translations[document.getElementById("language").value];
+  const name=document.getElementById("driverName").value.trim();
+  const phone=document.getElementById("driverPhone").value.trim();
+  const plate=document.getElementById("plate").value.trim();
+
+  if(!name || !phone || !plate) {
+    alert(t.required);
+    return;
+  }
+
+  document.getElementById("driverResult").innerHTML =
+    '<div class="result">'+t.registered+'</div>';
+}
+
+function calculateFare() {
+  const t=translations[document.getElementById("language").value];
+  const pickup=document.getElementById("pickup").value.trim();
+  const destination=document.getElementById("destination").value.trim();
+  const phone=document.getElementById("passengerPhone").value.trim();
+  const km=Number(document.getElementById("distance").value);
+
+  if(!pickup || !destination || !phone || !km || km<=0 || km>100) {
+    alert(t.required);
+    return;
+  }
+
+  const fare=1000 + (km * 500);
+  document.getElementById("fareResult").innerHTML =
+    '<div class="result"><h3>'+t.fare+
+    ': '+Math.round(fare).toLocaleString()+' RWF</h3><p>'+
+    t.notice+'</p></div>';
+}
+</script>
+
 </body>
 </html>
