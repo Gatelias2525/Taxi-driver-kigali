@@ -645,7 +645,8 @@ window.requestTaxi = async function() {
       status: "pending",
       createdAt: serverTimestamp()
     });
-    localStorage.setItem("activeRideRequestId", requestRef.key); onValue(requestRef, (snapshot) => {
+    localStorage.setItem("activeRideRequestId", requestRef.key);
+    onValue(requestRef, (snapshot) => {
   const ride = snapshot.val();
 
   if (ride && ride.status === "accepted") {
