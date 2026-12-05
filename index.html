@@ -786,8 +786,16 @@ onAuthStateChanged(auth, (user) => {
 
             const button = document.createElement("button");
             button.className = "submit";
-            button.textContent = "Accept Trip";
-            button.onclick = () => acceptRide(child.key);
+            if (ride.status === "pending") {
+  button.textContent = "Accept Trip";
+  button.onclick = () => acceptRide(child.key);
+} else if (
+  ride.status === "accepted" &&
+  ride.driverUid === user.uid
+) {
+  button.textContent = "Complete Trip";
+  button.onclick = () => completeRide(child.key);
+  }
 
             card.append(details, button);
             list.appendChild(card);
