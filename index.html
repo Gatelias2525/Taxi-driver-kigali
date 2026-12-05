@@ -410,7 +410,35 @@ onAuthStateChanged(auth, (user) => {
   const status = document.getElementById("authStatus");
   const logoutButton = document.getElementById("logoutButton");
 
-  if(user) {
+  if(user) {if (stopPassengerRideWatch) {
+  stopPassengerRideWatch();
+  stopPassengerRideWatch = null;
+}
+
+const savedRideId = localStorage.getItem("activeRideRequestId");
+
+if (savedRideId) {
+  const rideMessage = document.getElementById("rideMessage");
+
+  stopPassengerRideWatch = onValue(
+    ref(database, "rideRequests/" + savedRideId),
+    (snapshot) => {
+      const ride = snapshot.val();
+
+      if (!ride || ride.passengerUid !== user.uid) return;
+
+      if (ride.status === "accepted") {
+        rideMessage.textContent =
+          "Your taxi has been accepted! Your driver is on the way.";
+      } else if (ride.status === "pending") {
+        rideMessage.textContent = "Waiting for driver...";
+      }
+    },
+    (error) => {
+      console.error(error);
+    }
+  );
+  }
 
     status.textContent =
       "Signed in: " + (user.displayName || user.phoneNumber || user.email);
