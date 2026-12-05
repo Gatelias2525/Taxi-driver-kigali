@@ -778,21 +778,36 @@ onAuthStateChanged(auth, (user) => {
 
 
 // ACCEPT A TAXI REQUEST
-
 window.acceptRide = async function(requestId) {
   if (!auth.currentUser) return;
 
   try {
+    const user = auth.currentUser;
+
+    const driverSnapshot = await get(
+      ref(database, "drivers/" + user.uid)
+    );
+
+    if (!driverSnapshot.exists()) {
+      alert("Driver details not found. Please register first.");
+      return;
+    }
+
+    const driver = driverSnapshot.val();
+
     await update(
       ref(database, "rideRequests/" + requestId),
       {
         status: "accepted",
-        driverUid: auth.currentUser.uid,
+        driverUid: user.uid,
+        driverName: driver.name,
+        driverPhone: driver.phone,
         acceptedAt: serverTimestamp()
       }
     );
 
     alert("Trip accepted successfully!");
+
   } catch (error) {
     console.error(error);
     alert("Could not accept trip: " + error.message);
