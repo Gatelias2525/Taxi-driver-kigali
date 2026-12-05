@@ -167,6 +167,7 @@ Back
 
 </div>
 
+
 <!-- PASSENGER -->
 <div id="passenger" class="page">
 
@@ -185,15 +186,10 @@ placeholder="Distance in km">
 Estimate Fare
 </button>
 
-<div id="fareResult"></div> <button class="submit" onclick="requestTaxi()" id="requestTaxiButton">
-<hr>
+<div id="fareResult"></div>
 
-<h3>🚕 Available Taxi Requests</h3>
-<p>New requests from passengers will appear here.</p>
-
-<div id="rideRequestsList">
-Waiting for taxi requests...
-</div>Request Taxi
+<button class="submit" onclick="requestTaxi()" id="requestTaxiButton">
+Request Taxi
 </button>
 
 <div id="rideMessage"></div>
@@ -203,6 +199,7 @@ Back
 </button>
 
 </div>
+
 
 <p><small>© 2026 Kigali Taxi Assistant</small></p>
 
