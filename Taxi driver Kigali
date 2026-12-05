@@ -610,6 +610,45 @@ window.registerDriver = async function() {
 
 };
 
+window.requestTaxi = async function() {
+  const pickup = document.getElementById("pickup").value.trim();
+  const destination = document.getElementById("destination").value.trim();
+  const phone = document.getElementById("passengerPhone").value.trim();
+  const km = Number(document.getElementById("distance").value);
+  const message = document.getElementById("rideMessage");
+
+  if (!auth.currentUser) {
+    message.textContent = "Please sign in first.";
+    return;
+  }
+
+  if (!pickup || !destination || !phone || !km || km <= 0 || km > 100) {
+    message.textContent = "Please fill in all fields correctly.";
+    return;
+  }
+
+  try {
+    const fare = 1000 + (km * 500);
+    const requestRef = push(ref(database, "rideRequests"));
+
+    await set(requestRef, {
+      passengerUid: auth.currentUser.uid,
+      pickup: pickup,
+      destination: destination,
+      phone: phone,
+      distanceKm: km,
+      estimatedFare: Math.round(fare),
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+
+    message.textContent = "Taxi request sent successfully!";
+  } catch (error) {
+    console.error(error);
+    message.textContent = "Request failed: " + error.message;
+  }
+};
+
 // FARE CALCULATOR
 
 window.calculateFare = function() {
