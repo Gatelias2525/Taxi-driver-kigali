@@ -144,74 +144,73 @@ I need a Taxi
 
 </div>
 
+
 <!-- DRIVER -->
 <div id="driver" class="page">
 
-<h2 id="driverTitle">🏍️ Driver Registration</h2>
+  <h2 id="driverTitle">🏍️ Driver Registration</h2>
 
-<p id="driverInfo">Enter your details to register as a driver.</p>
+  <p id="driverInfo">Enter your details to register as a driver.</p>
 
-<input id="driverName" placeholder="Full name">
-<input id="driverPhone" type="tel" placeholder="Phone number">
-<input id="plate" placeholder="Motorcycle plate number">
+  <input id="driverName" placeholder="Full name">
+  <input id="driverPhone" type="tel" placeholder="Phone number">
+  <input id="plate" placeholder="Motorcycle plate number">
 
-<button class="submit" onclick="registerDriver()" id="register">
-Register as Driver
-</button>
+  <button class="submit" onclick="registerDriver()" id="register">
+    Register as Driver
+  </button>
 
-<button class="back" onclick="showPage('home')" id="back1">
-Back
-</button>
+  <button class="back" onclick="showPage('home')" id="back1">
+    Back
+  </button>
 
-<div id="driverResult"></div>
+  <div id="driverResult"></div>
 
-</div><hr>
+  <hr>
 
-<h3>🚕 Available Taxi Requests</h3>
+  <h3>🚕 Available Taxi Requests</h3>
 
-<p>New requests from passengers will appear here.</p>
+  <p>New requests from passengers will appear here.</p>
 
-<div id="rideRequestsList">
-Waiting for taxi requests...
+  <div id="rideRequestsList">
+    Waiting for taxi requests...
+  </div>
+
 </div>
 
 
 <!-- PASSENGER -->
 <div id="passenger" class="page">
 
-<h2 id="passengerTitle">🚕 Request a Taxi</h2>
+  <h2 id="passengerTitle">🚕 Request a Taxi</h2>
 
-<input id="pickup" placeholder="Pickup location">
-<input id="destination" placeholder="Destination">
-<input id="passengerPhone" type="tel" placeholder="Phone number">
+  <input id="pickup" placeholder="Pickup location">
+  <input id="destination" placeholder="Destination">
+  <input id="passengerPhone" type="tel" placeholder="Phone number">
 
-<label id="distanceLabel">Estimated distance (km)</label>
+  <label id="distanceLabel">Estimated distance (km)</label>
 
-<input id="distance" type="number" min="1" max="100"
-placeholder="Distance in km">
+  <input id="distance" type="number" min="1" max="100"
+    placeholder="Distance in km">
 
-<button class="submit" onclick="calculateFare()" id="estimate">
-Estimate Fare
-</button>
+  <button class="submit" onclick="calculateFare()" id="estimate">
+    Estimate Fare
+  </button>
 
-<div id="fareResult"></div>
+  <div id="fareResult"></div>
 
-<button class="submit" onclick="requestTaxi()" id="requestTaxiButton">
-Request Taxi
-</button>
+  <button class="submit" onclick="requestTaxi()" id="requestTaxiButton">
+    Request Taxi
+  </button>
 
-<div id="rideMessage"></div>
+  <div id="rideMessage"></div>
 
-<button class="back" onclick="showPage('home')" id="back2">
-Back
-</button>
-
-</div>
-
-
-<p><small>© 2026 Kigali Taxi Assistant</small></p>
+  <button class="back" onclick="showPage('home')" id="back2">
+    Back
+  </button>
 
 </div>
+
 
 <script type="module">
 
