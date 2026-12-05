@@ -165,6 +165,14 @@ Back
 
 <div id="driverResult"></div>
 
+</div><hr>
+
+<h3>🚕 Available Taxi Requests</h3>
+
+<p>New requests from passengers will appear here.</p>
+
+<div id="rideRequestsList">
+Waiting for taxi requests...
 </div>
 
 
