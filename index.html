@@ -839,6 +839,28 @@ window.acceptRide = async function(requestId) {
     alert("Could not accept trip: " + error.message);
   }
 };
+ // COMPLETE A TAXI TRIP
+
+window.completeRide = async function(requestId) {
+  if (!auth.currentUser) return;
+
+  try {
+    await update(
+      ref(database, "rideRequests/" + requestId),
+      {
+        status: "completed",
+        completedAt: serverTimestamp()
+      }
+    );
+
+    alert("Trip completed successfully!");
+
+  } catch (error) {
+    console.error(error);
+    alert("Could not complete trip: " + error.message);
+  }
+};
+
 
 // FARE CALCULATOR
 
