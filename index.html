@@ -786,7 +786,10 @@ onAuthStateChanged(auth, (user) => {
           }
 
           let found = false;
+const history = document.getElementById("driverRideHistory");
+history.replaceChildren();
 
+let historyFound = false;
           snapshot.forEach((child) => {
             const ride = child.val();
 
