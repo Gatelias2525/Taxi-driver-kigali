@@ -839,8 +839,12 @@ if (!pickup || !destination || !phone || !km || km <= 0 || km > 100 || !paymentM
       destination: destination,
       phone: phone,
       distanceKm: km,
-      estimatedFare: Math.round(fare),
-      status: "pending",
+      
+estimatedFare: Math.round(fare),
+paymentMethod: paymentMethod,
+paymentStatus: "pending",
+status: "pending",
+
       createdAt: serverTimestamp()
     });    await set(
       ref(
