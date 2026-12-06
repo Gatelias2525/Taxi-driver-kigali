@@ -455,7 +455,7 @@ onAuthStateChanged(auth, (user) => {
   }
 
   if (user) {
-    
+   loadDriverRideHistory(user); 
 stopPassengerHistoryWatch = onValue(
   ref(database, "passengerRideHistory/" + user.uid),
   (historySnapshot) => {
