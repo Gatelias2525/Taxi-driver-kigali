@@ -553,14 +553,15 @@ if (ride.status === "accepted") {
   rideMessage.replaceChildren();
 
   const info = document.createElement("p");
-  info.textContent =
-    "Your taxi has been accepted!\n" +
-    "Driver name: " + (ride.driverName || "Not available") + "\n" +
-    "Driver phone: 
-"Driver phone: " + (ride.driverPhone || "Not available") + "\n" +
-"MTN MoMo: " + (ride.driverMomoNumber || "Not available") + "\n" +
-"Airtel Money: " + (ride.driverAirtelNumber || "Not available") + "\n" +
-"Your driver is on the way.";
+info.textContent =
+  "Your taxi has been accepted!\n" +
+  "Driver name: " + (ride.driverName || "Not available") + "\n" +
+  "Driver phone: " + (ride.driverPhone || "Not available") + "\n" +
+  "Payment method: " + (ride.paymentMethod || "Not available") + "\n" +
+  "Estimated fare: " + (ride.estimatedFare || "Not available") + " RWF\n" +
+  "MTN MoMo: " + (ride.driverMomoNumber || "Not available") + "\n" +
+  "Airtel Money: " + (ride.driverAirtelNumber || "Not available") + "\n" +
+  "Your driver is on the way.";
 
 
   rideMessage.appendChild(info);
