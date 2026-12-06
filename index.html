@@ -1004,11 +1004,13 @@ window.completeRide = async function(requestId) {
   try {
     await update(
       ref(database, "rideRequests/" + requestId),
-      {
-        status: "completed",
-        completedAt: serverTimestamp()
-      }
-    );
+      
+{
+  status: "completed",
+  driverUid: auth.currentUser.uid,
+  completedAt: serverTimestamp()
+}
+  );
 
     alert("Trip completed successfully!");
 
