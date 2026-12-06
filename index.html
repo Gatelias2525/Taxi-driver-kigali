@@ -96,7 +96,7 @@ small { color: #666; }
 
 <div id="authStatus">You are not signed in.</div>
 
-<button class="google" onclick="googleLogin()">
+<button class="google" onclick="window.googleLogin()">
   Continue with Google
 </button>
 
@@ -994,7 +994,7 @@ if (ride.status === "pending") {
   if (ride.paymentStatus === "paid") {
     paymentButton.textContent = "Payment Received ✓";
     paymentButton.disabled = true;
-  } else {
+6  } else {
     paymentButton.textContent = "Confirm Payment Received";
     paymentButton.onclick = () => confirmPayment(child.key);
   }
