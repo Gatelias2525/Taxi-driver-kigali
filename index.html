@@ -1050,6 +1050,32 @@ acceptedAt: serverTimestamp()
   }
 };
   //CONFIRM PAYMENT RECEIVED
+  window.confirmPayment = async function(requestId) {
+  if (!auth.currentUser) return;
+
+  const confirm = window.confirm(
+    "Have you received the MTN MoMo payment?"
+  );
+
+  if (!confirm) return;
+
+  try {
+    await update(
+      ref(database, "rideRequests/" + requestId),
+      {
+        paymentStatus: "paid",
+        paymentConfirmedBy: auth.currentUser.uid,
+        paymentConfirmedAt: serverTimestamp()
+      }
+    );
+
+    alert("Payment confirmed successfully!");
+
+  } catch (error) {
+    console.error(error);
+    alert("Could not confirm payment: " + error.message);
+  }
+};
  // COMPLETE A TAXI TRIP
 
 window.completeRide = async function(requestId) {
