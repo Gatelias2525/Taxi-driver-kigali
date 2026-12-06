@@ -723,7 +723,18 @@ window.requestTaxi = async function() {
       estimatedFare: Math.round(fare),
       status: "pending",
       createdAt: serverTimestamp()
-    });
+    });    await set(
+      ref(
+        database,
+        "passengerRideHistory/" +
+        auth.currentUser.uid + "/" +
+        requestRef.key
+      ),
+      {
+        rideRequestId: requestRef.key,
+        createdAt: serverTimestamp()
+      }
+    );
     localStorage.setItem("activeRideRequestId", requestRef.key);
     onValue(requestRef, (snapshot) => {
   const ride = snapshot.val();
