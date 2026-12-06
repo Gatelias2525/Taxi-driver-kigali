@@ -975,22 +975,37 @@ if (
               " | Distance: " + ride.distanceKm + " km" +
               " | Fare: " + ride.estimatedFare + " RWF";
 
-            const button = document.createElement("button");
-            button.className = "submit";
-            if (ride.status === "pending") {
+      const button = document.createElement("button");
+button.className = "submit";
+
+if (ride.status === "pending") {
   button.textContent = "Accept Trip";
   button.onclick = () => acceptRide(child.key);
+
+  card.append(details, button);
+
 } else if (
   ride.status === "accepted" &&
   ride.driverUid === user.uid
 ) {
-  button.textContent = "Complete Trip";
-  button.onclick = () => completeRide(child.key);
+  const paymentButton = document.createElement("button");
+  paymentButton.className = "submit";
+
+  if (ride.paymentStatus === "paid") {
+    paymentButton.textContent = "Payment Received ✓";
+    paymentButton.disabled = true;
+  } else {
+    paymentButton.textContent = "Confirm Payment Received";
+    paymentButton.onclick = () => confirmPayment(child.key);
   }
 
-            card.append(details, button);
-            list.appendChild(card);
-          });
+  button.textContent = "Complete Trip";
+  button.onclick = () => completeRide(child.key);
+
+  card.append(details, paymentButton, button);
+  }
+      
+      
 if (!historyFound) {
   history.textContent = "No completed trips yet.";
   }
