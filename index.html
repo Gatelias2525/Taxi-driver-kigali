@@ -994,9 +994,15 @@ window.acceptRide = async function(requestId) {
       {
         status: "accepted",
         driverUid: user.uid,
-        driverName: driver.name,
-        driverPhone: driver.phone,
-        acceptedAt: serverTimestamp()
+        
+driverName: driver.name,
+driverPhone: driver.phone,
+driverMomoNumber: driver.momoNumber,
+driverAirtelNumber: driver.airtelNumber,
+acceptedAt: serverTimestamp()
+
+        
+    
       }
     );
 
