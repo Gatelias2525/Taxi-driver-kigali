@@ -242,7 +242,11 @@ I need a Taxi
 
 </div>
 
-
+<script>
+window.addEventListener("error", function(event) {
+  alert("JavaScript error: " + event.message);
+});
+                                 </script>
 <script type="module">
 
 import { initializeApp }
