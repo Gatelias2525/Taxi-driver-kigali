@@ -792,7 +792,24 @@ history.replaceChildren();
 let historyFound = false;
           snapshot.forEach((child) => {
             const ride = child.val();
+if (
+  ride.status === "completed" &&
+  ride.driverUid === user.uid
+) {
+  historyFound = true;
 
+  const historyCard = document.createElement("div");
+  historyCard.className = "result";
+
+  const historyDetails = document.createElement("p");
+  historyDetails.textContent =
+    "From: " + ride.pickup +
+    " | To: " + ride.destination +
+    " | Fare: " + ride.estimatedFare + " RWF";
+
+  historyCard.appendChild(historyDetails);
+  history.appendChild(historyCard);
+  }
             if (
   ride.status !== "pending" &&
   !(ride.status === "accepted" && ride.driverUid === user.uid)
