@@ -855,7 +855,19 @@ if (
   historyDetails.textContent =
     "From: " + ride.pickup +
     " | To: " + ride.destination +
-    " | Fare: " + ride.estimatedFare + " RWF";
+    " | Fare: " + ride.estimatedFare + " RWF" +
+    "\nDate: " +
+    (ride.createdAt
+      ? new Date(ride.createdAt).toLocaleString("en-GB", {
+          timeZone: "Africa/Kigali"
+        })
+      : "Not available") +
+    "\nCompleted: " +
+    (ride.completedAt
+      ? new Date(ride.completedAt).toLocaleString("en-GB", {
+          timeZone: "Africa/Kigali"
+        })
+      : "Not available");
 
   historyCard.appendChild(historyDetails);
   history.appendChild(historyCard);
