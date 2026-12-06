@@ -439,6 +439,42 @@ onAuthStateChanged(auth, (user) => {
   }
 
   if (user) {
+    stopPassengerHistoryWatch = onValue(
+  ref(database, "passengerRideHistory/" + user.uid),
+  async (historySnapshot) => {
+    const historyBox = document.getElementById("passengerRideHistory");
+    historyBox.replaceChildren();
+
+    if (!historySnapshot.exists()) {
+      historyBox.textContent = "No ride history yet.";
+      return;
+    }
+
+    historySnapshot.forEach(async (historyChild) => {
+      const rideId = historyChild.key;
+
+      const rideSnapshot = await get(
+        ref(database, "rideRequests/" + rideId)
+      );
+
+      const ride = rideSnapshot.val();
+      if (!ride || ride.passengerUid !== user.uid) return;
+
+      const card = document.createElement("div");
+      card.className = "result";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "From: " + ride.pickup +
+        " | To: " + ride.destination +
+        " | Fare: " + ride.estimatedFare + " RWF" +
+        " | Status: " + ride.status;
+
+      card.appendChild(details);
+      historyBox.appendChild(card);
+    });
+  }
+);
     const savedRideId = localStorage.getItem("activeRideRequestId");
     const rideMessage = document.getElementById("rideMessage");
 
