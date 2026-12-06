@@ -844,7 +844,9 @@ if (
             card.append(details, button);
             list.appendChild(card);
           });
-
+if (!historyFound) {
+  history.textContent = "No completed trips yet.";
+  }
           if (!found) {
             list.textContent = "No pending taxi requests.";
           }
