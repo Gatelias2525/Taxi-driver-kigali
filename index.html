@@ -758,9 +758,11 @@ const airtelNumber = document.getElementById("airtelNumber").value.trim();
 
     await set(ref(database, "drivers/" + user.uid), {
 
-      name: name,
-      phone: phone,
-      motorcyclePlate: plate,
+  name: name,
+phone: phone,
+momoNumber: momoNumber,
+airtelNumber: airtelNumber,
+motorcyclePlate: plate,
       email: user.email || null,
       authenticationPhone: user.phoneNumber || null,
       uid: user.uid,
