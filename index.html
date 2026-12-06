@@ -822,7 +822,9 @@ const paymentMethod = selectedPayment
     return;
   }
 
-  if (!pickup || !destination || !phone || !km || km <= 0 || km > 100) {
+  
+if (!pickup || !destination || !phone || !km || km <= 0 || km > 100 || !paymentMethod) {
+
     message.textContent = "Please fill in all fields correctly.";
     return;
   }
