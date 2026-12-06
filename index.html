@@ -755,7 +755,7 @@ window.requestTaxi = async function() {
 let stopDriverCheck = null;
 let stopRideRequests = null;
   let stopPassengerRideWatch = null;
-
+let stopPassengerHistoryWatch = null;
 // SHOW REQUESTS TO REGISTERED DRIVERS
 
 onAuthStateChanged(auth, (user) => {
