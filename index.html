@@ -439,9 +439,10 @@ onAuthStateChanged(auth, (user) => {
   }
 
   if (user) {
-    stopPassengerHistoryWatch = onValue(
+    
+stopPassengerHistoryWatch = onValue(
   ref(database, "passengerRideHistory/" + user.uid),
-  async (historySnapshot) => {
+  (historySnapshot) => {
     const historyBox = document.getElementById("passengerRideHistory");
     historyBox.replaceChildren();
 
@@ -453,34 +454,48 @@ onAuthStateChanged(auth, (user) => {
     historySnapshot.forEach(async (historyChild) => {
       const rideId = historyChild.key;
 
-      const rideSnapshot = await get(
-        ref(database, "rideRequests/" + rideId)
-      );
+      try {
+        const rideSnapshot = await get(
+          ref(database, "rideRequests/" + rideId)
+        );
 
-      const ride = rideSnapshot.val();
-      if (!ride || ride.passengerUid !== user.uid) return;
+        const ride = rideSnapshot.val();
 
-      const card = document.createElement("div");
-      card.className = "result";
+        if (!ride || ride.passengerUid !== user.uid) return;
 
-      const details = document.createElement("p");
-      details.textContent =
-  "From: " + ride.pickup +
-  " | To: " + ride.destination +
-  " | Fare: " + ride.estimatedFare + " RWF" +
-  " | Status: " + ride.status +
-  "\nDate: " +
-  (ride.createdAt
-    ? new Date(ride.createdAt).toLocaleString("en-GB", {
-        timeZone: "Africa/Kigali"
-      })
-    : "Not available") +
-  "\nCompleted: " +
-  (ride.completedAt
-    ? new Date(ride.completedAt).toLocaleString("en-GB", {
-        timeZone: "Africa/Kigali"
-      })
-    : "Not available");
+        const card = document.createElement("div");
+        card.className = "result";
+
+        const details = document.createElement("p");
+
+        details.textContent =
+          "From: " + ride.pickup +
+          " | To: " + ride.destination +
+          " | Fare: " + ride.estimatedFare + " RWF" +
+          " | Status: " + ride.status +
+          "\nDate: " +
+          (ride.createdAt
+            ? new Date(ride.createdAt).toLocaleString("en-GB", {
+                timeZone: "Africa/Kigali"
+              })
+            : "Not available") +
+          "\nCompleted: " +
+          (ride.completedAt
+            ? new Date(ride.completedAt).toLocaleString("en-GB", {
+                timeZone: "Africa/Kigali"
+              })
+            : "Not available");
+
+        card.appendChild(details);
+        historyBox.appendChild(card);
+
+      } catch (error) {
+        console.error("Passenger history error:", error);
+      }
+    });
+  }
+);
+
   
     const savedRideId = localStorage.getItem("activeRideRequestId");
     const rideMessage = document.getElementById("rideMessage");
