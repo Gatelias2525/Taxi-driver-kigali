@@ -742,7 +742,7 @@ const airtelNumber = document.getElementById("airtelNumber").value.trim();
 
   const result = document.getElementById("driverResult");
 
-  if(!name || !phone || !plate) {
+  if(!name || !phone || !plate || !momoNumber || !airtelNumber) {
     alert(t.required);
     return;
   }
