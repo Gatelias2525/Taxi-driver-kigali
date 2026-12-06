@@ -1050,6 +1050,51 @@ window.calculateFare = function() {
 
 console.log("Kigali Taxi Assistant Firebase initialized.");
 
+// DRIVER COMPLETED TRIP HISTORY
+
+window.loadDriverRideHistory = function(user) {
+  const historyBox = document.getElementById("driverRideHistory");
+
+  if (!user || !historyBox) return;
+
+  onValue(ref(database, "rideRequests"), (snapshot) => {
+
+    historyBox.innerHTML = "";
+
+    let foundTrips = false;
+
+    snapshot.forEach((childSnapshot) => {
+      const ride = childSnapshot.val();
+
+      if (
+        ride.status === "completed" &&
+        ride.driverUid === user.uid
+      ) {
+        foundTrips = true;
+
+        const trip = document.createElement("div");
+
+        trip.style.padding = "12px";
+        trip.style.marginBottom = "10px";
+        trip.style.background = "#e8f5e9";
+        trip.style.borderRadius = "8px";
+
+        trip.textContent =
+          "Pickup: " + ride.pickup +
+          " | Destination: " + ride.destination +
+          " | Fare: " + ride.estimatedFare + " RWF";
+
+        historyBox.appendChild(trip);
+      }
+    });
+
+    if (!foundTrips) {
+      historyBox.textContent = "No completed trips yet.";
+    }
+
+  });
+};
+
 </script>
 
 </body>
