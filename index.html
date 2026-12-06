@@ -1006,9 +1006,12 @@ if (ride.status === "pending") {
   button.textContent = "Complete Trip";
   button.onclick = () => completeRide(child.key);
 
-  card.append(details, paymentButton, button);
+    card.append(details, paymentButton, button);
 }
-});list.appendChild(card);
+
+list.appendChild(card);
+
+});
       
       
 if (!historyFound) {
