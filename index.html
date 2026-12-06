@@ -809,6 +809,14 @@ window.requestTaxi = async function() {
   const km = Number(document.getElementById("distance").value);
   const message = document.getElementById("rideMessage");
 
+const selectedPayment = document.querySelector(
+  'input[name="paymentMethod"]:checked'
+);
+
+const paymentMethod = selectedPayment
+  ? selectedPayment.value
+  : "";
+
   if (!auth.currentUser) {
     message.textContent = "Please sign in first.";
     return;
