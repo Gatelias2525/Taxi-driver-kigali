@@ -539,8 +539,12 @@ if (ride.status === "accepted") {
   info.textContent =
     "Your taxi has been accepted!\n" +
     "Driver name: " + (ride.driverName || "Not available") + "\n" +
-    "Driver phone: " + (ride.driverPhone || "Not available") + "\n" +
-    "Your driver is on the way.";
+    "Driver phone: 
+"Driver phone: " + (ride.driverPhone || "Not available") + "\n" +
+"MTN MoMo: " + (ride.driverMomoNumber || "Not available") + "\n" +
+"Airtel Money: " + (ride.driverAirtelNumber || "Not available") + "\n" +
+"Your driver is on the way.";
+
 
   rideMessage.appendChild(info);
 
