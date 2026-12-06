@@ -433,6 +433,9 @@ onAuthStateChanged(auth, (user) => {
   if (stopPassengerRideWatch) {
     stopPassengerRideWatch();
     stopPassengerRideWatch = null;
+  }if (stopPassengerHistoryWatch) {
+  stopPassengerHistoryWatch();
+  stopPassengerHistoryWatch = null;
   }
 
   if (user) {
