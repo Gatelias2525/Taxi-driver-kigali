@@ -1033,8 +1033,9 @@ window.acceptRide = async function(requestId) {
         
 driverName: driver.name,
 driverPhone: driver.phone,
-driverMomoNumber: driver.momoNumber,
-driverAirtelNumber: driver.airtelNumber,
+driverMomoNumber: driver.momoNumber || "",
+driverAirtelNumber: driver.airtelNumber || "",
+
 acceptedAt: serverTimestamp()
 
         
