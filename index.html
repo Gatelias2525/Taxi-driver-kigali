@@ -429,36 +429,36 @@ onAuthStateChanged(auth, (user) => {
 
           if (!ride || ride.passengerUid !== user.uid) return;
 
-          if (ride.status === "accepted") {
-            rideMessage.replaceChildren();
+        
+if (ride.status === "accepted") {
+  rideMessage.replaceChildren();
 
-            const info = document.createElement("p");
-            info.textContent =
-              "Your taxi has been accepted!\n" +
-              "Driver name: " + (ride.driverName || "Not available") + "\n" +
-              "Driver phone: " + (ride.driverPhone || "Not available") + "\n" +
-              "Your driver is on the way.";
+  const info = document.createElement("p");
+  info.textContent =
+    "Your taxi has been accepted!\n" +
+    "Driver name: " + (ride.driverName || "Not available") + "\n" +
+    "Driver phone: " + (ride.driverPhone || "Not available") + "\n" +
+    "Your driver is on the way.";
 
-            rideMessage.appendChild(info);
+  rideMessage.appendChild(info);
 
-            if (ride.driverPhone) {
-              const callButton = document.createElement("a");
-              callButton.href = "tel:" + ride.driverPhone;
-              callButton.textContent = "📞 Call Driver";
-              callButton.style.display = "block";
-              callButton.style.background = "#16834a";
-              callButton.style.color = "white";
-              callButton.style.padding = "14px";
-              callButton.style.textAlign = "center";
-              callButton.style.borderRadius = "10px";
-              callButton.style.textDecoration = "none";
-              callButton.style.marginTop = "10px";
+  if (ride.driverPhone) {
+    const callButton = document.createElement("a");
+    callButton.href = "tel:" + ride.driverPhone;
+    callButton.textContent = "📞 Call Driver";
+    callButton.style.display = "block";
+    callButton.style.background = "#16834a";
+    callButton.style.color = "white";
+    callButton.style.padding = "14px";
+    callButton.style.textAlign = "center";
+    callButton.style.borderRadius = "10px";
+    callButton.style.textDecoration = "none";
+    callButton.style.marginTop = "10px";
 
-              rideMessage.appendChild(callButton);
-            }
+    rideMessage.appendChild(callButton);
+  }
 
-          }
-          else if (ride.status === "pending") {
+} else if (ride.status === "pending") {
   rideMessage.textContent = "Waiting for driver...";
 
 } else if (ride.status === "completed") {
@@ -472,6 +472,8 @@ onAuthStateChanged(auth, (user) => {
   rideMessage.textContent =
     "Could not load ride details: " + error.message;
 }
+);
+
 
     status.textContent =
       "Signed in: " + (user.displayName || user.phoneNumber || user.email);
