@@ -465,16 +465,22 @@ onAuthStateChanged(auth, (user) => {
 
       const details = document.createElement("p");
       details.textContent =
-        "From: " + ride.pickup +
-        " | To: " + ride.destination +
-        " | Fare: " + ride.estimatedFare + " RWF" +
-        " | Status: " + ride.status;
-
-      card.appendChild(details);
-      historyBox.appendChild(card);
-    });
-  }
-);
+  "From: " + ride.pickup +
+  " | To: " + ride.destination +
+  " | Fare: " + ride.estimatedFare + " RWF" +
+  " | Status: " + ride.status +
+  "\nDate: " +
+  (ride.createdAt
+    ? new Date(ride.createdAt).toLocaleString("en-GB", {
+        timeZone: "Africa/Kigali"
+      })
+    : "Not available") +
+  "\nCompleted: " +
+  (ride.completedAt
+    ? new Date(ride.completedAt).toLocaleString("en-GB", {
+        timeZone: "Africa/Kigali"
+      })
+    : "Not available");
     const savedRideId = localStorage.getItem("activeRideRequestId");
     const rideMessage = document.getElementById("rideMessage");
 
