@@ -829,6 +829,7 @@ isOnline: false,
   }
 
 };
+
 // DRIVER ONLINE / OFFLINE
 
 window.setDriverOnline = async function(isOnline) {
@@ -849,9 +850,7 @@ window.setDriverOnline = async function(isOnline) {
       return;
     }
 
-    await update(driverRef, {
-      isOnline: isOnline
-    });
+    await update(driverRef, { isOnline: isOnline });
 
     status.textContent = isOnline
       ? "🟢 You are Online. You can receive taxi requests."
@@ -866,37 +865,78 @@ window.setDriverOnline = async function(isOnline) {
 // REQUEST TAXI
 
 window.requestTaxi = async function() {
+  const pickup = document.getElementById("pickup").value.trim();
+  const destination = document.getElementById("destination").value.trim();
+  const phone = document.getElementById("passengerPhone").value.trim();
+  const km = Number(document.getElementById("distance").value);
+  const message = document.getElementById("rideMessage");
 
-  
+  const selectedPayment = document.querySelector(
+    'input[name="paymentMethod"]:checked'
+  );
 
-  if (!user) {
-    status.textContent = "Please sign in first.";
+  const paymentMethod = selectedPayment
+    ? selectedPayment.value
+    : "";
+
+  if (!auth.currentUser) {
+    message.textContent = "Please sign in first.";
+    return;
+  }
+
+  if (!pickup || !destination || !phone ||
+      !km || km <= 0 || km > 100 || !paymentMethod) {
+    message.textContent = "Please fill in all fields correctly.";
     return;
   }
 
   try {
-    const driverRef = ref(database, "drivers/" + user.uid);
+    const fare = 1000 + (km * 500);
+    const requestRef = push(ref(database, "rideRequests"));
 
-    const driverSnapshot = await get(driverRef);
-
-    if (!driverSnapshot.exists()) {
-      status.textContent = "Please register as a driver first.";
-      return;
-    }
-
-    await update(driverRef, {
-      isOnline: isOnline
+    await set(requestRef, {
+      passengerUid: auth.currentUser.uid,
+      pickup: pickup,
+      destination: destination,
+      phone: phone,
+      distanceKm: km,
+      estimatedFare: Math.round(fare),
+      paymentMethod: paymentMethod,
+      paymentStatus: "pending",
+      status: "pending",
+      createdAt: serverTimestamp()
     });
 
-    status.textContent = isOnline
-      ? "🟢 You are Online. You can receive taxi requests."
-      : "🔴 You are Offline. You will not receive new requests.";
+    await set(
+      ref(database,
+        "passengerRideHistory/" +
+        auth.currentUser.uid + "/" + requestRef.key
+      ),
+      {
+        rideRequestId: requestRef.key,
+        createdAt: serverTimestamp()
+      }
+    );
+
+    localStorage.setItem("activeRideRequestId", requestRef.key);
+
+    message.textContent = "Taxi request sent successfully.";
+
+    onValue(requestRef, (snapshot) => {
+      const ride = snapshot.val();
+
+      if (ride && ride.status === "accepted") {
+        message.textContent =
+          "Your taxi has been accepted! Your driver is on the way.";
+      }
+    });
 
   } catch (error) {
     console.error(error);
-    status.textContent = "Error: " + error.message;
+    message.textContent = "Error: " + error.message;
   }
 };
+
 
   const pickup = document.getElementById("pickup").value.trim();
   const destination = document.getElementById("destination").value.trim();
