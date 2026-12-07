@@ -856,7 +856,7 @@ window.setDriverOnline = async function(isOnline) {
     }
 
     await update(driverRef, { isOnline: isOnline });
-
+await window.updatePublicDriver(isOnline);
     status.textContent = isOnline
       ? "🟢 You are Online. You can receive taxi requests."
       : "🔴 You are Offline. You will not receive new requests.";
