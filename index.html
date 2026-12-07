@@ -1019,9 +1019,10 @@ if (
   historyCard.appendChild(historyDetails);
   history.appendChild(historyCard);
   }
-            if (
-  ride.status !== "pending" &&
-  !(ride.status === "accepted" && ride.driverUid === user.uid)
+          if (
+  (ride.status === "pending" && !isOnline) ||
+  (ride.status !== "pending" &&
+   !(ride.status === "accepted" && ride.driverUid === user.uid))
 ) return;
 
             found = true;
