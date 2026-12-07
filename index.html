@@ -1057,7 +1057,7 @@ if (ride.status === "pending") {
   if (ride.paymentStatus === "paid") {
     paymentButton.textContent = "Payment Received ✓";
     paymentButton.disabled = true;
-6  } else {
+  } else {
     paymentButton.textContent = "Confirm Payment Received";
     paymentButton.onclick = () => confirmPayment(child.key);
   }
