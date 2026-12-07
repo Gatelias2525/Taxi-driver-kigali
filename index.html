@@ -969,7 +969,10 @@ onAuthStateChanged(auth, (user) => {
       if (!driverSnapshot.exists()) {
         list.textContent = "Register as a driver first.";
         return;
-      }
+      },if (driverSnapshot.val().isOnline !== true) {
+  list.textContent = "You are Offline. Go Online to receive taxi requests.";
+  return;
+  }
 
       stopRideRequests = onValue(
         ref(database, "rideRequests"),
