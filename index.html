@@ -892,7 +892,7 @@ window.updatePublicDriver = async function(isOnline) {
 window.loadOnlineDrivers = function() {
   const list = document.getElementById("onlineDriversList");
 
-  onValue(ref(database, "drivers"), (snapshot) => {
+  onValue(ref(database, "publicDrivers"), (snapshot) => {
     list.replaceChildren();
 
     if (!snapshot.exists()) {
