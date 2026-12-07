@@ -170,9 +170,31 @@ I need a Taxi
     Back
   </button>
 
-  <div id="driverResult"></div>
+  
+<div id="driverResult"></div>
 
-  <hr>
+<hr>
+
+<h3>🏍️ Driver Availability</h3>
+
+<p id="driverStatus">You are currently Offline.</p>
+
+<button
+  class="submit"
+  id="onlineButton"
+  onclick="setDriverOnline(true)">
+  🟢 Go Online
+</button>
+
+<button
+  class="back"
+  id="offlineButton"
+  onclick="setDriverOnline(false)">
+  🔴 Go Offline
+</button>
+
+<hr>
+
 
   <h3>🚕 Available Taxi Requests</h3>
 
