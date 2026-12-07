@@ -829,13 +829,45 @@ isOnline: false,
   }
 
 };
-
-window.requestTaxi = async function() {
 // DRIVER ONLINE / OFFLINE
 
 window.setDriverOnline = async function(isOnline) {
   const user = auth.currentUser;
   const status = document.getElementById("driverStatus");
+
+  if (!user) {
+    status.textContent = "Please sign in first.";
+    return;
+  }
+
+  try {
+    const driverRef = ref(database, "drivers/" + user.uid);
+    const driverSnapshot = await get(driverRef);
+
+    if (!driverSnapshot.exists()) {
+      status.textContent = "Please register as a driver first.";
+      return;
+    }
+
+    await update(driverRef, {
+      isOnline: isOnline
+    });
+
+    status.textContent = isOnline
+      ? "🟢 You are Online. You can receive taxi requests."
+      : "🔴 You are Offline. You will not receive new requests.";
+
+  } catch (error) {
+    console.error(error);
+    status.textContent = "Error: " + error.message;
+  }
+};
+
+// REQUEST TAXI
+
+window.requestTaxi = async function() {
+
+  
 
   if (!user) {
     status.textContent = "Please sign in first.";
