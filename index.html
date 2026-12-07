@@ -1077,8 +1077,12 @@ if (!historyFound) {
   history.textContent = "No completed trips yet.";
   }
           if (!found) {
-            list.textContent = "No pending taxi requests.";
-          }
+  list.textContent = isOnline
+    ? "No pending taxi requests."
+    : "You are Offline. Go Online to receive taxi requests.";
+  }
+          
+          
         },
         (error) => {
           list.textContent = "Error: " + error.message;
