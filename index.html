@@ -867,6 +867,25 @@ window.setDriverOnline = async function(isOnline) {
   }
 };
 
+  // UPDATE PUBLIC DRIVER INFORMATION
+
+window.updatePublicDriver = async function(isOnline) {
+  const user = auth.currentUser;
+  if (!user) return;
+
+  const driverRef = ref(database, "drivers/" + user.uid);
+  const snapshot = await get(driverRef);
+
+  if (!snapshot.exists()) return;
+
+  const driver = snapshot.val();
+
+  await set(ref(database, "publicDrivers/" + user.uid), {
+    name: driver.name || "Not available",
+    phone: driver.phone || "Not available",
+    isOnline: isOnline
+  });
+};
   
  // SHOW ONLINE DRIVERS TO PASSENGERS
 
